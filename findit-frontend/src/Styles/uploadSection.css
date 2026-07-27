@@ -1,0 +1,47 @@
+.upload-section{
+
+    background:var(--bg-primary);
+
+    padding:70px 0;
+
+}
+
+.upload-card{
+
+    max-width:640px;
+
+    margin:0 auto;
+
+    text-align:center;
+
+    background:var(--white);
+
+    border-radius:var(--radius-lg);
+
+    box-shadow:var(--shadow);
+
+    padding:48px 44px;
+
+}
+
+.upload-title{
+
+    font-size:26px;
+
+    font-weight:800;
+
+    color:var(--text-dark);
+
+    margin-bottom:10px;
+
+}
+
+.upload-subtitle{
+
+    color:var(--secondary);
+
+    font-size:15px;
+
+    margin-bottom:32px;
+
+}

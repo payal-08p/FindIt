@@ -6,11 +6,29 @@ import org.springframework.web.multipart.MultipartFile;
 @Service
 public class ImageRecognitionService {
 
-    public String detectProduct(MultipartFile file) {
+    private final GeminiService geminiService;
 
-        // Temporary AI Simulation
-        return "iPhone 15";
-
+    public ImageRecognitionService(GeminiService geminiService) {
+        this.geminiService = geminiService;
     }
 
+    public String detectProduct(MultipartFile file) {
+
+        try {
+
+            byte[] imageBytes = file.getBytes();
+
+            String result = geminiService.detectProduct(imageBytes);
+
+            System.out.println("ImageRecognitionService Result = " + result);
+
+            return result;
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+            return null;
+
+        }
+    }
 }

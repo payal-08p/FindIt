@@ -1,9 +1,10 @@
 package com.findit.backend.controller;
 
-import com.findit.backend.model.Product;
-import com.findit.backend.repository.ProductRepository;
+import com.findit.backend.dto.SearchResponse;
+import com.findit.backend.dto.ShoppingResult;
 import com.findit.backend.service.ImageRecognitionService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.findit.backend.service.ShoppingSearchService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -14,25 +15,62 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:5173")
 public class ImageController {
 
-    @Autowired
-    private ImageRecognitionService imageRecognitionService;
+    private final ImageRecognitionService imageRecognitionService;
+    private final ShoppingSearchService shoppingSearchService;
 
-    @Autowired
-    private ProductRepository productRepository;
+    public ImageController(
+            ImageRecognitionService imageRecognitionService,
+            ShoppingSearchService shoppingSearchService
+    ) {
+        this.imageRecognitionService = imageRecognitionService;
+        this.shoppingSearchService = shoppingSearchService;
+    }
 
     @PostMapping("/upload")
-    public Product uploadImage(@RequestParam("file") MultipartFile file) {
+    public ResponseEntity<SearchResponse> uploadImage(
+            @RequestParam("file") MultipartFile file) {
 
         String detectedProduct = imageRecognitionService.detectProduct(file);
 
-        List<Product> products =
-                productRepository.findByNameContainingIgnoreCase(detectedProduct);
+        System.out.println("Detected Product = " + detectedProduct);
 
-        if (products.isEmpty()) {
-            return null;
+        if ("SERVICE_UNAVAILABLE".equals(detectedProduct)) {
+
+            System.out.println("Gemini is busy or rate-limited.");
+
+            SearchResponse response =
+                    new SearchResponse(
+                            "Gemini servers are busy. Please try again in a minute.",
+                            List.of()
+                    );
+
+            return ResponseEntity.ok(response);
         }
 
-        return products.get(0);
-    }
+        if ("UNKNOWN".equals(detectedProduct)
+                || detectedProduct == null
+                || detectedProduct.isBlank()) {
 
+            SearchResponse response =
+                    new SearchResponse(
+                            "No product detected. Please try a clearer image.",
+                            List.of()
+                    );
+
+            return ResponseEntity.ok(response);
+        }
+
+        List<ShoppingResult> results =
+                shoppingSearchService.searchProduct(detectedProduct);
+
+        System.out.println("Results Size = " + results.size());
+
+        SearchResponse response =
+                new SearchResponse(
+                        detectedProduct,
+                        results
+                );
+
+        return ResponseEntity.ok(response);
+    }
 }
