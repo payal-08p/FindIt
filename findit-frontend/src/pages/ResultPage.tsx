@@ -92,7 +92,8 @@ function ResultPage() {
                 <DashboardTabs
                     detectedProduct={resultData.detectedProduct}
                     results={resultData.results}
-/>
+                />
+
 
             </div>
 

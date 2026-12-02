@@ -6,6 +6,7 @@ public class SearchResponse {
 
     private String detectedProduct;
     private List<ShoppingResult> results;
+    private boolean manualSearchRequired;
 
     public SearchResponse() {
     }
@@ -14,6 +15,15 @@ public class SearchResponse {
                           List<ShoppingResult> results) {
         this.detectedProduct = detectedProduct;
         this.results = results;
+        this.manualSearchRequired = false;
+    }
+
+    public SearchResponse(String detectedProduct,
+                          List<ShoppingResult> results,
+                          boolean manualSearchRequired) {
+        this.detectedProduct = detectedProduct;
+        this.results = results;
+        this.manualSearchRequired = manualSearchRequired;
     }
 
     public String getDetectedProduct() {
@@ -30,5 +40,13 @@ public class SearchResponse {
 
     public void setResults(List<ShoppingResult> results) {
         this.results = results;
+    }
+
+    public boolean isManualSearchRequired() {
+        return manualSearchRequired;
+    }
+
+    public void setManualSearchRequired(boolean manualSearchRequired) {
+        this.manualSearchRequired = manualSearchRequired;
     }
 }

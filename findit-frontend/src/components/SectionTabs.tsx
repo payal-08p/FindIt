@@ -22,6 +22,10 @@ function SectionTabs() {
                 Reality Check
             </button>
 
+            <button>
+                Product History and offers
+            </button>
+
         </section>
 
     );

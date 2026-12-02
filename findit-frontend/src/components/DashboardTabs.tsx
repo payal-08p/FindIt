@@ -1,6 +1,12 @@
+
 import { useState } from "react";
 
-import { FaTag, FaMagic, FaShieldAlt, FaBoxOpen } from "react-icons/fa";
+import {
+    FaTag,
+    FaMagic,
+    FaShieldAlt,
+    FaChartLine
+} from "react-icons/fa";
 
 import PriceComparison from "./PriceComparison";
 import AIRecommendation from "./AIRecommendation";
@@ -13,6 +19,8 @@ type ShoppingResult = {
     rating: string;
     productUrl: string;
     imageUrl: string;
+    productId?: string;
+    immersiveProductPageToken?: string;
 };
 
 type DashboardTabsProps = {
@@ -27,17 +35,15 @@ function DashboardTabs({
 
     const [activeTab, setActiveTab] = useState("price");
 
+    const selectedProduct = results[0];
+
     return (
-
         <>
-
             <hr className="nav-divider" />
 
             <h2 className="section-title">
-
                 <FaMagic />
                 Navigation Menu
-
             </h2>
 
             <div className="dashboard-tabs">
@@ -71,23 +77,20 @@ function DashboardTabs({
             <div className="dashboard-content">
 
                 {activeTab === "price" && (
-
-                    <PriceComparison
-                        results={results}
-                    />
-
+                    <PriceComparison results={results} />
                 )}
 
-                {activeTab === "ai" && <AIRecommendation />}
+                {activeTab === "ai" && (
+                    <AIRecommendation />
+                )}
 
-                {activeTab === "reality" && <RealityCheck />}
+                {activeTab === "reality" && (
+                    <RealityCheck />
+                )}
 
             </div>
-
         </>
-
     );
-
 }
 
 export default DashboardTabs;

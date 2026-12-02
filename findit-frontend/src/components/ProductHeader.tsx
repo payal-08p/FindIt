@@ -8,16 +8,33 @@ import { addToWishlist } from "../utils/wishlist";
 
 import "../styles/result.css";
 
-function ProductHeader() {
+type ShoppingResult = {
+    platform: string;
+    productName: string;
+    price: string;
+    rating: string;
+    productUrl: string;
+    imageUrl: string;
+};
+
+type ProductHeaderProps = {
+    detectedProduct?: string;
+    results?: ShoppingResult[];
+};
+
+function ProductHeader({
+    detectedProduct,
+    results,
+}: ProductHeaderProps) {
 
     const navigate = useNavigate();
     const location = useLocation();
-    const resultData = location.state;
+    const resultData = location.state as ProductHeaderProps | undefined;
 
-    const firstResult = resultData?.results?.[0];
+    const firstResult = results?.[0] || resultData?.results?.[0];
 
     const productName =
-        resultData?.detectedProduct || firstResult?.productName || "Product";
+        detectedProduct || resultData?.detectedProduct || firstResult?.productName || "Product";
 
     // Naive brand extraction: Gemini's detection prompt returns names like
     // "Apple iPhone 15" or "Samsung Galaxy S25", so the first word is

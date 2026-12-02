@@ -1,3 +1,4 @@
+
 package com.findit.backend.controller;
 
 import com.findit.backend.dto.SearchResponse;
@@ -36,13 +37,13 @@ public class ImageController {
 
         if ("SERVICE_UNAVAILABLE".equals(detectedProduct)) {
 
-            System.out.println("Gemini is busy or rate-limited.");
+            System.out.println("Gemini and Groq are unavailable.");
 
-            SearchResponse response =
-                    new SearchResponse(
-                            "Gemini servers are busy. Please try again in a minute.",
-                            List.of()
-                    );
+            SearchResponse response = new SearchResponse(
+                    "AI services are currently unavailable. Please search manually.",
+                    List.of(),
+                    true
+            );
 
             return ResponseEntity.ok(response);
         }
@@ -51,11 +52,11 @@ public class ImageController {
                 || detectedProduct == null
                 || detectedProduct.isBlank()) {
 
-            SearchResponse response =
-                    new SearchResponse(
-                            "No product detected. Please try a clearer image.",
-                            List.of()
-                    );
+            SearchResponse response = new SearchResponse(
+                    "No product detected. Please try a clearer image.",
+                    List.of(),
+                    false
+            );
 
             return ResponseEntity.ok(response);
         }
@@ -65,11 +66,11 @@ public class ImageController {
 
         System.out.println("Results Size = " + results.size());
 
-        SearchResponse response =
-                new SearchResponse(
-                        detectedProduct,
-                        results
-                );
+        SearchResponse response = new SearchResponse(
+                detectedProduct,
+                results,
+                false
+        );
 
         return ResponseEntity.ok(response);
     }

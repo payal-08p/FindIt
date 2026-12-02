@@ -79,5 +79,43 @@
         transform:translateY(0);
 
     }
+}
 
+.manual-search-box {
+    width: 100%;
+    max-width: 450px;
+    margin: 25px auto 0;
+    padding: 25px;
+    background: var(--bg-primary);
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.manual-search-box h3 {
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.manual-search-box p {
+    margin-bottom: 18px;
+    color: var(--text-secondary);
+}
+
+.manual-search-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.manual-search-box input:focus {
+    border-color: var(--accent-color);
+}
+
+.manual-search-box .analyze-btn {
+    width: 100%;
 }
